@@ -1,7 +1,7 @@
 [[_TOC_]]
 # Présentation
 ## LocalKube
-LocalKube est une application permettant le déploiement et le contrôle d'applications écrite en Java à l'intérieur de conteneurs docker.
+LocalKube est une application permettant le déploiement et le contrôle d'applications écrite en Java à l'intérieur de conteneurs docker. Elle fonctionne sur des versions à jour de windows et linux.
 ## Composition
 LocalKube est composée :
 - D'une application serveur nommée local-kube composée de deux types de services REST : 
@@ -199,7 +199,7 @@ Exemple de réponse de la requête :
        }
 `
 ### Requête GET sur htpp://localhost:8080/auto-scale/stop
-LocalKube va stopper l'auto-scaling mais il ne stoppe aucune des instances qui avaient été lancées.
+LocalKube va stopper l'auto-scaling mais il ne stoppe aucune des instances qui avaient été lancé.
 LocalKube va renvoyer la configuration que l'auto-scaling respectait avant l'arrêt.
 \
 \
@@ -210,4 +210,9 @@ Exemple de réponse de la requête :
          "demo:8083": 1
 }
 `
-#Tests unitaires
+# Tests unitaires
+Seul les méthodes ne demandant pas de test d'intégration ont été testées avec des test unitaires (c'est à dire les méthodes qui n'implique pas l'utilisation de docker et des services web).
+# Java Doc 
+LocalKube est complètement commentée, il est possible de générer la java doc avec un IDE approprié.
+# UML
+
