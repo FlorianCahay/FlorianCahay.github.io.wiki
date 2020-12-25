@@ -219,3 +219,4 @@ Seul les méthodes ne demandant pas de test d'intégration ont été testées av
 LocalKube est complètement commentée, il est possible de générer la java doc avec un IDE approprié.
 # UML
 
+# Choix techniques
