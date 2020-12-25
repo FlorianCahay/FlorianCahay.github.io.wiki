@@ -161,3 +161,25 @@ Exemple de réponse de la requête :
 }
 ]
 `
+## Service auto-scale
+### Requête POST sur htpp://localhost:8080/auto-scale/update 
+Exemple du corps de la requête :` {
+       "todomvc:8081": 2,
+       "demo:8083": 1
+     }`
+\
+\
+LocalKube va vérifier, pour chaque application présentes dans la configuration du corps de la requête, si l'application existe déjà. Si c'est le cas alors LocalKube va chercher à scale l'application c'est à dire :
+- si l'application était un conteneur alors le conteneur va être arrêtée et transformée en service pour pouvoir créer n réplicas.
+- si l'application était déjà un service alors elle sera juste scale pour avoir n replicas.
+Si l'application n'existe pas encore alors LocalKube va créer un service pour cette application avec n réplicas.
+LocalKube renvoit les actions qu'elle a à entreprendre pour respecter de la configuration de scale souhaitée.
+\
+\
+Réponse de la requête :
+`
+{
+         "todomvc:8081": "need to start 1 instance(s)",
+         "demo:8083": "need to stop 2 instance(s)"
+       }
+`
