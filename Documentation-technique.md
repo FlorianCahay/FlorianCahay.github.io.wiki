@@ -38,9 +38,11 @@ L'application permet de :
 # Fonctionnement
 ## Requête POST sur htpp://localhost:8080/app/start 
 Exemple du corps de la requête :`{ "app" : "demo:8081" }`
-\ \
+\
+\
 LocalKube va vérifier si l'image de l'application demo existe déjà si c'est le cas elle va créer un conteneur docker, basé sur cette image, publié sur le port 8081. Sinon elle va créer l'image à partir de demo.jar qui devrait être présent dans le dossier apps. Et ainsi elle va créer un conteneur docker, basé sur la nouvelle image, publié sur le port 8081.
-\ \
+\
+\
 Réponse de la requête :
 `
 {
@@ -53,9 +55,11 @@ Réponse de la requête :
 `
 ## Requête POST sur htpp://localhost:8080/app/stop
 Exemple du corps de la requête :`{ "id" : 1 }`
-\ \
+\
+\
 LocalKube va essayer de supprimé l'application ayant l'id 1. Si l'id 1 existe, l'application sera supprimée de LocalKube et de docker. Sinon un message d'erreur est envoyé en réponse.
-\ \
+\
+\
 Réponse de la requête :
 `
 {
@@ -69,7 +73,8 @@ Réponse de la requête :
 `
 ## Requête GET sur htpp://localhost:8080/app/list
 LocalKube va renvoyer la liste des applications lancées.
-\ \
+\
+\
 Exemple de réponse de la requête :
 `
 [{
