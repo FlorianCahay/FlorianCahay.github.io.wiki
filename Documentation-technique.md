@@ -2,6 +2,7 @@
 # Présentation
 ## LocalKube
 LocalKube est une application permettant le déploiement et le contrôle d'applications écrite en Java à l'intérieur de conteneurs docker. Elle fonctionne sur des versions à jour de windows et linux.
+[Installations nécessaires au bon fonctionnement.](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-utilisateur)
 ## Composition
 LocalKube est composée :
 - D'une application serveur nommée local-kube composée de deux types de services REST : 
@@ -20,6 +21,8 @@ L'application permet de :
 - lib : contient local-kube-api.jar.
 
 # Technologies utilisées
+## Docker
+[Docker Engine](https://docs.docker.com/engine/)
 ## Serveur Web
 [Spring Boot version 2.3.4](https://spring.io/projects/spring-boot)
 ## Sérialisation/dé-sérialisation JSON
