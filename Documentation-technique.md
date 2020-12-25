@@ -36,7 +36,8 @@ L'application permet de :
 [JUnit 5.7.0](https://junit.org/junit5/)
 
 # Fonctionnement
-## Requête POST sur htpp://localhost:8080/app/start 
+## Service application
+### Requête POST sur htpp://localhost:8080/app/start 
 Exemple du corps de la requête :`{ "app" : "demo:8081" }`
 \
 \
@@ -53,7 +54,7 @@ Réponse de la requête :
 "docker-instance": "demo_1"
 }
 `
-## Requête POST sur htpp://localhost:8080/app/stop
+### Requête POST sur htpp://localhost:8080/app/stop
 Exemple du corps de la requête :`{ "id" : 1 }`
 \
 \
@@ -71,7 +72,7 @@ Réponse de la requête :
 "elapsed-time": "1m37s"
 }
 `
-## Requête GET sur htpp://localhost:8080/app/list
+### Requête GET sur htpp://localhost:8080/app/list
 LocalKube va renvoyer la liste des applications lancées.
 \
 \
@@ -92,6 +93,70 @@ Exemple de réponse de la requête :
 "service-port": 49153,
 "docker-instance": "demo_2",
 "elapsed-time": "2m00s"
+}
+]
+`
+## Service log
+### Requête GET sur htpp://localhost:8080/logs/:timer
+`:timer` : entier valant un nombre de minutes
+\
+LocalKube va renvoyer la liste des logs enregistrés depuis les timer dernières minutes.
+\
+\
+Exemple de réponse de la requête :
+`
+[{
+"id": 1,
+"app": "demo:8081",
+"port": 8081,
+"service-port": 49152,
+"docker-instance": "demo_1",
+"message": "GET on "/" ",
+"timestamp": "2020-12-15T20:58:00.000Z"
+},
+{
+"id": 2,
+"app": "demo:8082",
+"port": 8082,
+"service-port": 49153,
+"docker-instance": "demo_2",
+"message": "GET on "/" ",
+"timestamp": "2020-12-15T20:59:00.000Z"
+}
+]
+`
+### Requête GET sur htpp://localhost:8080/logs/:timer/:filter
+`:timer` : entier valant un nombre de minutes
+\
+`:filter` :
+\
+- soit logs/:timer/ById/:id `:id` étant un entier positif représentant l'id d'une application (exemple : 1).
+- soit logs/:timer/ByApp/:app `:app` étant une chaîne de caractère représentant le nom de l'application dans LocalKube (exemple : "demo:8081").
+- soit logs/:timer/ByInstance/:instance `:instance` étant une chaîne de caractère représentant le nom de l'instance docker de l'application (exemple : "demo_1").
+- soit logs/:timer/:value `:value` étant soit l'id, soit le nom, soit le nom de l'instance de l'applcation. 
+\
+LocalKube va renvoyer la liste des logs enregistrés depuis les timer dernières minutes filtrés par filter.
+\
+\
+Exemple de réponse de la requête :
+`
+[{
+"id": 1,
+"app": "demo:8081",
+"port": 8081,
+"service-port": 49152,
+"docker-instance": "demo_1",
+"message": "GET on "/" ",
+"timestamp": "2020-12-15T20:58:00.000Z"
+},
+{
+"id": 2,
+"app": "demo:8082",
+"port": 8082,
+"service-port": 49153,
+"docker-instance": "demo_2",
+"message": "GET on "/" ",
+"timestamp": "2020-12-15T20:59:00.000Z"
 }
 ]
 `
