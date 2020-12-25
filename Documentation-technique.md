@@ -1,3 +1,4 @@
+[[_TOC_]]
 # Présentation
 ## LocalKube
 LocalKube est une application permettant le déploiement et le contrôle d'applications écrite en Java à l'intérieur de conteneurs docker.
@@ -198,7 +199,7 @@ Exemple de réponse de la requête :
        }
 `
 ### Requête GET sur htpp://localhost:8080/auto-scale/stop
-LocalKube va stopper l'auto-scaling mais il ne stoppe aucune aucune des instances qui avaient été lancées.
+LocalKube va stopper l'auto-scaling mais il ne stoppe aucune des instances qui avaient été lancées.
 LocalKube va renvoyer la configuration que l'auto-scaling respectait avant l'arrêt.
 \
 \
@@ -207,6 +208,6 @@ Exemple de réponse de la requête :
 {
          "todomvc:8081": 2,
          "demo:8083": 1
-       }
-     
+}
 `
+#Tests unitaires
