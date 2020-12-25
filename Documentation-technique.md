@@ -100,6 +100,7 @@ Exemple de réponse de la requête :
 ### Requête GET sur htpp://localhost:8080/logs/:timer
 `:timer` : entier valant un nombre de minutes
 \
+\
 LocalKube va renvoyer la liste des logs enregistrés depuis les timer dernières minutes.
 \
 \
@@ -126,14 +127,14 @@ Exemple de réponse de la requête :
 ]
 `
 ### Requête GET sur htpp://localhost:8080/logs/:timer/:filter
-`:timer` : entier valant un nombre de minutes
+`:timer` entier valant un nombre de minutes
 \
-`:filter` :
+`:filter`
+- soit ById/:id `:id` étant un entier positif représentant l'id d'une application (exemple : 1).
+- soit ByApp/:app `:app` étant une chaîne de caractère représentant le nom de l'application dans LocalKube (exemple : "demo:8081").
+- soit ByInstance/:instance `:instance` étant une chaîne de caractère représentant le nom de l'instance docker de l'application (exemple : "demo_1").
+- soit :value `:value` étant soit l'id, soit le nom, soit le nom de l'instance de l'applcation. 
 \
-- soit logs/:timer/ById/:id `:id` étant un entier positif représentant l'id d'une application (exemple : 1).
-- soit logs/:timer/ByApp/:app `:app` étant une chaîne de caractère représentant le nom de l'application dans LocalKube (exemple : "demo:8081").
-- soit logs/:timer/ByInstance/:instance `:instance` étant une chaîne de caractère représentant le nom de l'instance docker de l'application (exemple : "demo_1").
-- soit logs/:timer/:value `:value` étant soit l'id, soit le nom, soit le nom de l'instance de l'applcation. 
 \
 LocalKube va renvoyer la liste des logs enregistrés depuis les timer dernières minutes filtrés par filter.
 \
