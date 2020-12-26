@@ -1,47 +1,80 @@
 [[_TOC_]]
 # Présentation
+
 ## LocalKube
+
 LocalKube est une application permettant le déploiement et le contrôle d'applications écrite en Java à l'intérieur de conteneurs docker. Elle fonctionne sur des versions à jour de windows et linux.
 [Installations nécessaires au bon fonctionnement.](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-utilisateur)
+
 ## Composition
+
 LocalKube est composée :
 - D'une application serveur nommée local-kube composée de deux types de services REST : 
  - Des services REST permettant de contrôler les applications déployées par un utilisateur
  - Un service REST permettant la discussion entre LocalKube et les applications déployées
 - D'une librairie cliente nommée local-kube-api qui est ajoutée dans chaque conteneur. Elle est accessible par chaque application déployée et peut discuter avec les services REST de discussion entre LocalKube et les applications déployées.
+
 ## Fonctionnalités
+
 L'application permet de :
 - Déployer et monitorer une application en créant un conteneur docker autour d'une application puis en démarrant une instance du conteneur docker. Gérer l'ensemble des instances de conteneurs docker lancées, c'est à dire, lister les instances en cours d'exécution et offre la possibilité de les arrêter.
 - Regrouper l'ensemble des logs de chaque application et permet d'afficher une vue filtrée des logs.
-- Démarrer et arrêter un service d'auto-scale qui permet d'assurer que le nombre d'instances d'une application qui tournent reste constant et supprimant ou démarrant de nouvelles instances. 
+- Démarrer et arrêter un service d'auto-scale qui permet d'assurer que le nombre d'instances d'une application qui tournent reste constant et supprimant ou démarrant de nouvelles instances.
+ 
 ## Dossiers utilisés
+
 - apps : contient les jars des applications à déployer.
 - docker-images : contient les images docker créées par LocalKube.
 - logs : contient la base de données logs.db.
 - lib : contient local-kube-api.jar.
 
 # Technologies utilisées
+
 ## Docker
+
 [Docker Engine](https://docs.docker.com/engine/)
+
 ## Serveur Web
+
 [Spring Boot version 2.3.4](https://spring.io/projects/spring-boot)
+
 ## Sérialisation/dé-sérialisation JSON
+
 [Jackson 2.11.3](https://github.com/FasterXML/jackson)
+
 ## Création d'image docker
+
 [jib core 0.16.0](https://github.com/GoogleContainerTools/jib/tree/master/jib-core)
+
 ## Persistance des logs 
+
 ### Base de données
+
 [Sqlite JDBC 3.32.3.2 ](https://github.com/xerial/sqlite-jdbc)
+
 ### Librairie pour utiliser la base de données
+
 [jdbi 3.16.0](http://jdbi.org/)
+
 ## Outil de build
+
 [Maven](https://maven.apache.org/)
+
 ## Test unitaires
+
 [JUnit 5.7.0](https://junit.org/junit5/)
 
+# demo.jar
+
+L'application demo.jar est une application web qui est présente dans le dossier app. Elle peut donc être déployé.
+Il est possible de faire une requête GET sur http://localhost:port/ qui va renvoyer `Hello World !` et l'application va logger le message "GET on "/"".
+
 # Fonctionnement
+
 ## Service application
+
 ### Requête POST sur htpp://localhost:8080/app/start 
+
 Exemple du corps de la requête :`{ "app" : "demo:8081" }`
 \
 \
