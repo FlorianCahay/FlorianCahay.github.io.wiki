@@ -259,5 +259,5 @@ Pour pouvoir permettre le fonctionnement de LocalKube sur Windows et Linux. Nous
 ## local-kube-api 
 C'est une librairie qu'il est possible de load avec un ServiceLoader. Avant de pouvoir logger il faut à l'aide d'une LocalKubeConsumingFactory créer un LocalKubeConsuming qui aura un champ service port pour pouvoir communiquer avec LocalKube. Le service port de chaque application est accessible en arguments, il suffit de récupérer la valeur de l'option `--service.port` (voir application demo).
 
-## Application arrêté par bug ou commande docker
-Avant chaque requête reçu, LocalKube vérifie si une application n'a pas été arrêté, si c'est le cas elle sera supprimée de docker et vu comme une application stoppée dans LocalKube. 
+## Application arrêtée par bug ou commande docker
+Avant chaque requête reçu, LocalKube vérifie si une application n'a pas été arrêté, si c'est le cas elle sera supprimée de docker et vu comme une application stoppée dans LocalKube.
