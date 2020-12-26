@@ -251,8 +251,9 @@ Seul les méthodes ne demandant pas de test d'intégration ont été testées av
 # Java Doc 
 LocalKube est complètement commentée, il est possible de générer la java doc avec un IDE approprié.
 # UML
-![LocalKube dependencies](https://gitlab.com/uge-master1-2020/cahay-durand/-/blob/master/doc/Dependencies.png)
-![LocalKube classes](https://gitlab.com/uge-master1-2020/cahay-durand/-/blob/master/doc/FieldsAndMethods.png)
+![alt text](https://gitlab.com/uge-master1-2020/cahay-durand/-/blob/master/doc/Dependencies.png "LocalKube dependencies")
+
+![alt text](https://gitlab.com/uge-master1-2020/cahay-durand/-/blob/master/doc/FieldsAndMethods.png "LocalKube classes")
 
 # Choix techniques
 ## Représentation d'une application
