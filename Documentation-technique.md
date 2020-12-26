@@ -223,7 +223,8 @@ LocalKube est complètement commentée, il est possible de générer la java doc
 ## Représentation d'une application
 ### id
 Le champ id d'une application est un entier permettant d'identifier chaque instance d'application. Chaque conteneur docker va avoir un id différent.
-Chaque service docker va avoir un id différent mais les replicas créés par le service ne sont pas listés par LocalKube.
+Chaque service docker va avoir un id différent mais les replicas créés par le service ne sont pas listés par LocalKube. 
+Cette id s'incrémente automatiquement mais même si une application est stoppée, l'id ne décrémentera pas.
 ### app
 Le champ app représente le nom de l'application et le port sur lequel l'application est publiée tout deux séparés par ":".
 ### port
@@ -236,10 +237,11 @@ Le champ docker-instance est le nom que l'application va avoir sur docker. Soit 
 Le champ elapsed-time est le temps depuis lequel l'application a été lancé.
 
 ## Représentation de la liste d'application
-La liste d'application est une HashMap qui lie l'id d'une application à l'application respective.
+La liste d'application est une HashMap qui lie l'id d'une application à l'application respective. Les applications lancées et les applications stoppées sont stockées dans cette même map, un champ alive les différencies.
 
 ## Représentation d'un log
-Les logs sont sauvegardés dans la base de données avec un id,un message et un timestamp, mis à part l'id de l'application à laquelle le log est lié, aucune information liée à l'application n'est sauvegardée.
+Les logs sont sauvegardés dans la base de données avec un id,un message et un timestamp, mis à part l'id de l'application à laquelle le log est lié, aucune information liée à l'application n'est sauvegardée. La base données est présente dans le fichier logs.db du dossier logs/. La table log est vidée à chaque lancement de localkube.
+
 ### message
 Le champ message est le message que l'application a loggé.
 ### timestamp
@@ -248,11 +250,14 @@ Le champ timestamp est le moment où le log a été émis.
 ## Représentation de l'auto-scale
 L'auto-scale est une HashMap qui  lie le nom de chaque application (présente dans la configuration demandée) à un nombre d'instances.
 
-### Service port
+## Service port
 A chaque ajout d'une application un port privé libre est cherché et attribué à cette application. Ainsi on demande à LocalKube de se mettre à écouter, en plus du port public 8080, le port privé attribué. Dès que l'application est arrêté LocalKube arrête d'écouter sur ce port privé.
 
-### Operating system
+## Operating system
 Pour pouvoir permettre le fonctionnement de LocalKube sur Windows et Linux. Nous avons ajouté des classes qui s'occupent de gérer les différents fonctionnement tels que les commandes sur l'interpréteur ou encore l'adressage IP.
 
-### local-kube-api 
-C'est une librairie qu'il est possible de load avec un ServiceLoader. Avant de pouvoir logger il faut à l'aide d'une factory créer un objet qui aura un champ service port pour pouvoir communiquer avec LocalKube.
+## local-kube-api 
+C'est une librairie qu'il est possible de load avec un ServiceLoader. Avant de pouvoir logger il faut à l'aide d'une LocalKubeConsumingFactory créer un LocalKubeConsuming qui aura un champ service port pour pouvoir communiquer avec LocalKube. Le service port de chaque application est accessible en arguments, il suffit de récupérer la valeur de l'option `--service.port` (voir application demo).
+
+## Application arrêté par bug ou commande docker
+Avant chaque requête reçu, LocalKube vérifie si une application n'a pas été arrêté, si c'est le cas elle sera supprimée de docker et vu comme une application stoppée dans LocalKube. 
