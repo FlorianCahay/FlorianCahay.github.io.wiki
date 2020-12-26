@@ -220,3 +220,39 @@ LocalKube est complètement commentée, il est possible de générer la java doc
 # UML
 
 # Choix techniques
+## Représentation d'une application
+### id
+Le champ id d'une application est un entier permettant d'identifier chaque instance d'application. Chaque conteneur docker va avoir un id différent.
+Chaque service docker va avoir un id différent mais les replicas créés par le service ne sont pas listés par LocalKube.
+### app
+Le champ app représente le nom de l'application et le port sur lequel l'application est publiée tout deux séparés par ":".
+### port
+Le champ port est le port sur lequel l'application est publié.
+### service-port
+Le champ service-port est le port privé que l'application va utilisé pour pouvoir discuter avec LocalKube.
+### docker-instance
+Le champ docker-instance est le nom que l'application va avoir sur docker. Soit le nom du conteneur si l'application est un conteneur docker. Soit le nom du service si l'application est un service docker.
+### elapsed-time
+Le champ elapsed-time est le temps depuis lequel l'application a été lancé.
+
+## Représentation de la liste d'application
+La liste d'application est une HashMap qui lie l'id d'une application à l'application respective.
+
+## Représentation d'un log
+Les logs sont sauvegardés dans la base de données avec un id,un message et un timestamp, mis à part l'id de l'application à laquelle le log est lié, aucune information liée à l'application n'est sauvegardée.
+### message
+Le champ message est le message que l'application a loggé.
+### timestamp
+Le champ timestamp est le moment où le log a été émis.
+
+## Représentation de l'auto-scale
+L'auto-scale est une HashMap qui  lie le nom de chaque application (présente dans la configuration demandée) à un nombre d'instances.
+
+### Service port
+A chaque ajout d'une application un port privé libre est cherché et attribué à cette application. Ainsi on demande à LocalKube de se mettre à écouter, en plus du port public 8080, le port privé attribué. Dès que l'application est arrêté LocalKube arrête d'écouter sur ce port privé.
+
+### Operating system
+Pour pouvoir permettre le fonctionnement de LocalKube sur Windows et Linux. Nous avons ajouté des classes qui s'occupent de gérer les différents fonctionnement tels que les commandes sur l'interpréteur ou encore l'adressage IP.
+
+### local-kube-api 
+C'est une librairie qu'il est possible de load avec un ServiceLoader. Avant de pouvoir logger il faut à l'aide d'une factory créer un objet qui aura un champ service port pour pouvoir communiquer avec LocalKube.
