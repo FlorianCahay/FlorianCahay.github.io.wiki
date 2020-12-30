@@ -41,6 +41,8 @@ Cette librairie est ajoutée dans chaque conteneur docker. Elle est accessible p
 
 Une seule méthode est disponible. Elle permet de d'envoyer un log depuis une application déployée vers _**local-kube**_ de manière sécurisée. Chaque application déployée utilise un port de service unique afin de pouvoir discuter avec _**local-kube**_.
 
+![API](https://gitlab.com/uge-master1-2020/cahay-durand/-/blob/master/doc/api_classes.png "local-kube-api")
+
 ## Utilisation
 
 Pour l'utiliser il faut se servir d'un service loader. En utilisant la méthode `void insertLog(String message)`, _**local-kube-api**_ envoie une requête **POST** à _**local-kube**_ contenant le message du log.
