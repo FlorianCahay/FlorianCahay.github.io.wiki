@@ -134,6 +134,32 @@ Exemple de réponse de la requête :
 ]
 `
 ## Service log
+### Requête GET sur htpp://localhost:8080/logs/
+LocalKube va renvoyer la liste de tous logs enregistrés.
+\
+\
+Exemple de réponse de la requête :
+`
+[{
+"id": 1,
+"app": "demo:8081",
+"port": 8081,
+"service-port": 49152,
+"docker-instance": "demo_1",
+"message": "GET on "/" ",
+"timestamp": "2020-12-15T20:58:00.000Z"
+},
+{
+"id": 2,
+"app": "demo:8082",
+"port": 8082,
+"service-port": 49153,
+"docker-instance": "demo_2",
+"message": "GET on "/" ",
+"timestamp": "2020-12-15T20:59:00.000Z"
+}
+]
+`
 ### Requête GET sur htpp://localhost:8080/logs/:timer
 `:timer` : entier valant un nombre de minutes
 \
