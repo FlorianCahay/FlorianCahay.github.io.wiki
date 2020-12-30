@@ -103,6 +103,6 @@ Le dossier [`/demo`](https://gitlab.com/uge-master1-2020/cahay-durand/-/tree/mas
 
 1. `Error response from daemon: This node is already part of a swarm. Use "docker swarm leave" to leave this swarm and join another one.`
    - Avant le lancement de _**local-kube**_ assurez vous que le swarm de docker ne soit pas actif en faisant : `docker swarm leave --force`
-2. "J'ai modifié mon fichier .jar dans le dossier /apps mais j'ai l'impression que les changements ne sont pas effectifs dans local-kube"
+2. `"J'ai modifié mon fichier .jar dans le dossier /apps mais j'ai l'impression que les changements ne sont pas effectifs dans local-kube"`
    - Quand vous lancez pour la première fois une application grâce à _**local-kube**_ une image docker va être créée. Si vous modifiez le `.jar` mais que le nom reste identique _**local-kube**_ ne va pas le savoir et va donc utiliser l'ancienne image docker. Pour régler ce problème il suffit de supprimer l'ancienne image qui se trouve dans le dossier `/docker-images`, ce qui obligera _**local-kube**_ a rebuilder une image.
 
