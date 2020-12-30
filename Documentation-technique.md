@@ -78,7 +78,7 @@ Il est possible de faire une requête GET sur http://localhost:port/ qui va renv
 Exemple du corps de la requête :`{ "app" : "demo:8081" }`
 \
 \
-LocalKube va vérifier si l'image de l'application demo existe déjà si c'est le cas elle va créer un conteneur docker, basé sur cette image, publié sur le port 8081. Sinon elle va créer l'image à partir de demo.jar qui devrait être présent dans le dossier apps. Et ainsi elle va créer un conteneur docker, basé sur la nouvelle image, publié sur le port 8081.
+LocalKube va vérifier si l'image de l'application demo existe déjà. Si c'est le cas elle va créer un conteneur docker, basé sur cette image, publié sur le port 8081. Sinon elle va créer l'image à partir de demo.jar qui devrait être présent dans le dossier apps. Et ainsi elle va créer un conteneur docker, basé sur la nouvelle image, publié sur le port 8081.
 \
 \
 Réponse de la requête :
@@ -95,7 +95,7 @@ Réponse de la requête :
 Exemple du corps de la requête :`{ "id" : 1 }`
 \
 \
-LocalKube va essayer de supprimé l'application ayant l'id 1. Si l'id 1 existe, l'application sera supprimée de LocalKube et de docker. Sinon un message d'erreur est envoyé en réponse.
+LocalKube va essayer de supprimer l'application ayant l'id 1. Si l'id 1 existe, l'application sera supprimée de LocalKube et de docker. Sinon un message d'erreur est envoyé en réponse.
 \
 \
 Réponse de la requête :
@@ -161,10 +161,10 @@ Exemple de réponse de la requête :
 ]
 `
 ### Requête GET sur htpp://localhost:8080/logs/:timer
-`:timer` : entier valant un nombre de minutes
+`:timer` : entier correspondant à un nombre de minutes
 \
 \
-LocalKube va renvoyer la liste des logs enregistrés depuis les timer dernières minutes.
+LocalKube va renvoyer la liste des logs enregistrés depuis les `:timer` dernières minutes.
 \
 \
 Exemple de réponse de la requête :
@@ -190,7 +190,7 @@ Exemple de réponse de la requête :
 ]
 `
 ### Requête GET sur htpp://localhost:8080/logs/:timer/:filter
-`:timer` entier valant un nombre de minutes
+`:timer` entier correspondant à un nombre de minutes
 \
 `:filter`
 - soit ById/:id `:id` étant un entier positif représentant l'id d'une application (exemple : 1).
@@ -199,7 +199,7 @@ Exemple de réponse de la requête :
 - soit :value `:value` étant soit l'id, soit le nom, soit le nom de l'instance de l'applcation. 
 \
 \
-LocalKube va renvoyer la liste des logs enregistrés depuis les timer dernières minutes filtrés par filter.
+LocalKube va renvoyer la liste des logs enregistrés depuis les `:timer` dernières minutes filtrés par `:filter`.
 \
 \
 Exemple de réponse de la requête :
@@ -232,13 +232,13 @@ Exemple du corps de la requête :` {
      }`
 \
 \
-LocalKube démarre l'auto-scaling  si il n'était pas déjà lancé sinon il ne fait que mettre à jour la configuration souhaitée.
+LocalKube démarre l'auto-scaling  s'il n'était pas déjà lancé sinon il ne fait que mettre à jour la configuration souhaitée.
 LocalKube va vérifier, pour chaque application présentes dans la configuration du corps de la requête, si l'application existe déjà. Si c'est le cas alors LocalKube va chercher à scale l'application c'est à dire :
-- si l'application était un conteneur alors le conteneur va être arrêtée et transformée en service pour pouvoir créer n réplicas.
-- si l'application était déjà un service alors elle sera juste scale pour avoir n replicas.
+- si l'application était un conteneur alors le conteneur va être arrêtée et transformée en service pour pouvoir créer _n_ réplicas.
+- si l'application était déjà un service alors elle sera juste scale pour avoir _n_ replicas.
 \
-Si l'application n'existe pas encore alors LocalKube va créer un service pour cette application avec n réplicas.
-LocalKube renvoit les actions qu'elle a à entreprendre pour respecter de la configuration de scale souhaitée.
+Si l'application n'existe pas encore alors LocalKube va créer un service pour cette application avec _n_ réplicas.
+LocalKube renvoit les actions qu'elle va entreprendre pour respecter de la configuration de scale souhaitée.
 
 \
 \
@@ -261,7 +261,7 @@ Exemple de réponse de la requête :
        }
 `
 ### Requête GET sur htpp://localhost:8080/auto-scale/stop
-LocalKube va stopper l'auto-scaling mais il ne stoppe aucune des instances qui avaient été lancé.
+LocalKube va stopper l'auto-scaling mais il ne stoppe aucune des instances qui avaient été lancée.
 LocalKube va renvoyer la configuration que l'auto-scaling respectait avant l'arrêt.
 \
 \
@@ -318,7 +318,7 @@ A chaque ajout d'une application un port privé libre est cherché et attribué 
 Pour pouvoir permettre le fonctionnement de LocalKube sur Windows et Linux. Nous avons ajouté des classes qui s'occupent de gérer les différents fonctionnement tels que les commandes sur l'interpréteur ou encore l'adressage IP.
 
 ## local-kube-api 
-C'est une librairie qu'il est possible de load avec un ServiceLoader. Avant de pouvoir logger il faut à l'aide d'une LocalKubeConsumingFactory créer un LocalKubeConsuming qui aura un champ service port pour pouvoir communiquer avec LocalKube. Le service port de chaque application est accessible en arguments, il suffit de récupérer la valeur de l'option `--service.port` (voir application demo).
+C'est une librairie qu'il est possible de load avec un ServiceLoader. Avant de pouvoir logger, il faut ,à l'aide d'une LocalKubeConsumingFactory, créer un LocalKubeConsuming qui aura un champ service port pour pouvoir communiquer avec LocalKube. Le service port de chaque application est accessible en argument, il suffit de récupérer la valeur de l'option `--service.port` (voir application demo).
 
 ## Application arrêtée par bug ou commande docker
 Avant chaque requête reçu, LocalKube vérifie (à l'aide d'un Interceptor) si une application n'a pas été arrêté, si c'est le cas elle sera supprimée de docker et vu comme une application stoppée dans LocalKube.
