@@ -6,6 +6,9 @@
 LocalKube est une application permettant le déploiement et le contrôle d'applications écrite en Java à l'intérieur de conteneurs docker.
 \
 \
+LocalKube fonctionne sur **Unix** et **Windows**.
+\
+\
 Localkube est composée :
 - d'une **application serveur nommée local-kube**
 - d'une **librairie cliente nommée local-kube-api**
