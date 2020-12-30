@@ -12,7 +12,7 @@ Localkube est composée :
 
 # Application serveur : local-kube
 
-## Présentation des services REST
+## Présentation des services REST permettant de contrôler les applications déployées
 
 ### Démarrer une application
 
@@ -32,6 +32,55 @@ Se référer [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Docu
 Afin de lister toutes les applications qui sont actuellement en marche, il suffit de faire une requête **GET** sur l'url `/app/list`. Diverses informations liées aux applications seront alors retournées dans un fichier JSON.
 \
 Se référer [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-technique#requ%C3%AAte-get-sur-htpplocalhost8080applist) pour avoir un aperçu du fichier JSON retourné.
+
+### Démarrer ou changer la configuration de l'_auto-scale_
+
+Vous avez la possibilité de mettre en marche un service d'_auto-scale_ qui permet d'assurer que le nombre d'instances d'une application qui tournent reste constant et supprimant ou démarrant de nouvelles instances.
+\
+\
+Pour cela il suffit de faire une requête **POST** sur l'url `/auto-scale/update` avec un fichier JSON contenant **les noms des applications** qui seront gérées par l'_auto-scale_ et **le nombre d'instances** qui seront maintenues.
+
+### Obtenir les actions que doit effectuer l'_auto-scale_
+
+Vous avez la possibilité de connaître les actions que doit entreprendre l'_auto-scale_ afin de garder le bon nombre d'instances en marche grâce à une requête **GET** sur l'url `/auto-scale/status`.
+\
+\
+Voici un exemple de retour :
+
+```
+{
+    "todomvc:8081": "need to start 1 instance(s)",
+    "demo:8083": "need to stop 2 instance(s)"
+}
+```
+
+### Arrêter l'_auto-scale_
+
+Vous pouvez arrêter le service d'_auto-scale_ grâce à la requête **GET** sur l'url `/auto-scale/stop`.  Les instances des applications qui étaient gérées par l'_auto-scale_ continuent de fonctionner normalement, seul l'_auto-scale_ est arrêté. 
+
+## Présentation des services REST permettant d'afficher les logs
+
+### Afficher tous les logs
+
+On a la possibilité de récupérer tous les logs émis grâce à une requête **GET** sur l'url `/logs`.
+\
+\
+Le retour de la requête est un fichier JSON, voir [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-technique#requ%C3%AAte-get-sur-htpplocalhost8080logstimer) pour plus d'informations.
+
+### Afficher tous les logs émis depuis `:time` minutes
+
+On peut récupérer seulement les logs émis depuis un certain temps grâce à une requête **GET** sur l'url `/logs/:time`.
+\
+`:time` doit être un entier qui correspond à un nombre de minutes.
+\
+\
+Le retour de la requête est un fichier JSON, voir [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-technique#requ%C3%AAte-get-sur-htpplocalhost8080logstimer) pour plus d'informations.
+
+### Afficher tous les logs émis depuis `:time` minutes et filtrés grâce à `:filter`
+
+On peut aussi choisir d'appliquer un filtre sur les logs émis depuis un certain temps grâce à une requête **GET** sur l'url `/logs/:time/:filter`.
+\
+`:time` doit être un entier qui correspond à un nombre de minutes. `:filter` peut correspondre à plusieurs format, l'ensemble des formats est disponible [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-technique#requ%C3%AAte-get-sur-htpplocalhost8080logstimerfilter).
 
 # Librairie cliente : local-kube-api
 
