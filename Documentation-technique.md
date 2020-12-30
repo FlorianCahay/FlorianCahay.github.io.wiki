@@ -135,7 +135,7 @@ Exemple de réponse de la requête :
 `
 ## Service log
 ### Requête GET sur htpp://localhost:8080/logs/
-LocalKube va renvoyer la liste de tous logs enregistrés.
+LocalKube va renvoyer la liste de tous les logs enregistrés.
 \
 \
 Exemple de réponse de la requête :
