@@ -1,5 +1,21 @@
 # Sommaire
-[[_TOC_]]
+- [Présentation du produit](#pr-sentation-du-produit)
+- [Application serveur : local-kube](#application-serveur---local-kube)
+  * [Présentation des services REST permettant de contrôler les applications déployées](#pr-sentation-des-services-rest-permettant-de-contr-ler-les-applications-d-ploy-es)
+    + [Démarrer une application](#d-marrer-une-application)
+    + [Arrêter une application](#arr-ter-une-application)
+    + [Lister toutes les applications actuellement en marche](#lister-toutes-les-applications-actuellement-en-marche)
+    + [Démarrer ou changer la configuration de l'_auto-scale_](#d-marrer-ou-changer-la-configuration-de-l--auto-scale-)
+    + [Obtenir les actions que doit effectuer l'_auto-scale_](#obtenir-les-actions-que-doit-effectuer-l--auto-scale-)
+    + [Arrêter l'_auto-scale_](#arr-ter-l--auto-scale-)
+  * [Présentation des services REST permettant d'afficher les logs](#pr-sentation-des-services-rest-permettant-d-afficher-les-logs)
+    + [Afficher tous les logs](#afficher-tous-les-logs)
+    + [Afficher tous les logs émis depuis `:time` minutes](#afficher-tous-les-logs--mis-depuis---time--minutes)
+    + [Afficher tous les logs émis depuis `:time` minutes et filtrés grâce à `:filter`](#afficher-tous-les-logs--mis-depuis---time--minutes-et-filtr-s-gr-ce-----filter-)
+- [Librairie cliente : local-kube-api](#librairie-cliente---local-kube-api)
+  * [Contenu](#contenu)
+  * [Utilisation](#utilisation)
+- [Erreurs possibles](#erreurs-possibles)
 
 # Présentation du produit
 
