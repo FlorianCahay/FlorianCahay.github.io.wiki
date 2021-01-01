@@ -1,6 +1,6 @@
 # Sommaire
 - [Présentation du produit](#pr-sentation-du-produit)
-- [Application serveur : local-kube](#application-serveur---local-kube)
+- [Application serveur : local-kube](#application-serveur-local-kube)
   * [Présentation des services REST permettant de contrôler les applications déployées](#pr-sentation-des-services-rest-permettant-de-contr-ler-les-applications-d-ploy-es)
     + [Démarrer une application](#d-marrer-une-application)
     + [Arrêter une application](#arr-ter-une-application)
@@ -30,10 +30,13 @@ Localkube est composée :
 - d'une **application serveur nommée local-kube**
 - d'une **librairie cliente nommée local-kube-api**
 
+<a name="application-serveur-local-kube"></a>
 # Application serveur : local-kube
 
+<a name="pr-sentation-des-services-rest-permettant-de-contr-ler-les-applications-d-ploy-es"></a>
 ## Présentation des services REST permettant de contrôler les applications déployées
 
+<a name="d-marrer-une-application"></a>
 ### Démarrer une application
 
 Afin de démarrer une application, il faut que son fichier `.jar` soit dans le dossier `/apps`.
@@ -41,12 +44,14 @@ Après il suffit de faire une requête **POST** sur l'url `/app/start` avec un f
 \
 Se référer [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-technique#requ%C3%AAte-post-sur-htpplocalhost8080appstart) pour avoir un exemple de fichier JSON.
 
+<a name="arr-ter-une-application"></a>
 ### Arrêter une application
 
 Afin d'arrêter une application déjà lancée, il suffit de faire une requête **POST** sur l'url `/app/stop` avec un fichier JSON contenant **l'identifiant de l'application** attribué par _**local-kube**_.
 \
 Se référer [ici](https://gitlab.com/uge-master1-2020/cahay-durand/-/wikis/Documentation-technique#requ%C3%AAte-post-sur-htpplocalhost8080appstop) pour avoir plus d'explications à propos de la requête à faire.
 
+<a name="lister-toutes-les-applications-actuellement-en-marche"></a>
 ### Lister toutes les applications actuellement en marche
 
 Afin de lister toutes les applications qui sont actuellement en marche, il suffit de faire une requête **GET** sur l'url `/app/list`. Diverses informations liées aux applications seront alors retournées dans un fichier JSON.
